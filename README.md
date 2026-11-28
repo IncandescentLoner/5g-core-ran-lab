@@ -1,11 +1,35 @@
-# 5G core and RAN validation starter
+# Private 5G Core and RAN Lab
 
-Reconstructed portfolio lab; not original employer or university code.
+Reconstructed educational portfolio project; not original employer or university code.
 
-On macOS run:
-```sh
+## Architecture
+
+```mermaid
+flowchart LR
+ UE[Simulated UE] <-->|Simulated radio| G[gNodeB]
+ G <-->|N2 NGAP SCTP| A[AMF]
+ A <-->|N11 service interface| S[SMF]
+ S <-->|N4 PFCP| U[UPF]
+ G <-->|N3 GTP-U| U
+ U <-->|N6 IP| D[Data network]
+ A --- F[AUSF / UDM]
+ A --- N[NRF]
+```
+
+## Quick start
+
+```bash
 python3 validate.py sample.txt
 ```
-The sample is synthetic; the checker searches for log evidence and does not prove successful registration or connectivity.
 
-For a real lab use https://free5gc.org/ and https://github.com/aligungr/UERANSIM (simulated UE/gNB rather than srsRAN). Use a compatible Linux host with matching GTP-U kernel module; configure AMF address, PLMN, TAC, slice, DNN and subscriber credentials consistently. Example keys are public lab values only. Validate registration, PDU session and actual user-plane ping. ARM64 support is not verified; a remote x86 Linux host may be necessary. This is not a complete 5G deployment.
+## Engineering documentation
+
+- [Architecture](docs/architecture.md)
+- [Detailed deployment guide](docs/deployment.md)
+- [Validation and troubleshooting](docs/validation.md)
+
+## Implementation status
+
+Log checker and example subscriber fragment implemented; core/RAN deployment and ARM64 compatibility unverified.
+
+Use only authorized lab environments. No production or measured performance claims.
